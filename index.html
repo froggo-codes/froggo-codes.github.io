@@ -188,7 +188,11 @@ p{margin:0}
 /* about page */
 .about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start;padding-top:28px}
 .about .ph{aspect-ratio:4/5}
-.headshot{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.photo-stack{position:relative;width:100%;aspect-ratio:10/13}
+.photo-stack img{position:absolute;display:block;object-fit:cover;border-radius:10px}
+.ps-main{top:0;left:0;width:76%;aspect-ratio:4/5;z-index:1}
+.ps-b{top:46%;right:0;width:50%;aspect-ratio:1;z-index:2;border:6px solid var(--bg);transform:rotate(3deg);box-shadow:0 12px 28px rgba(10,6,20,.22)}
+.ps-c{bottom:0;left:6%;width:46%;aspect-ratio:1;z-index:3;border:6px solid var(--bg);transform:rotate(-3deg);box-shadow:0 12px 28px rgba(10,6,20,.22)}
 .about-text{display:flex;flex-direction:column;gap:18px;max-width:62ch;min-width:0}
 .about-text p{font-size:18px}
 .facts-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -219,6 +223,13 @@ p{margin:0}
 .facts dt{margin:0}
 .my-credits{list-style:none;margin:0;padding:20px 0 0;border-top:2px solid var(--fg);display:flex;flex-wrap:wrap;gap:10px 28px;font-size:18px;font-weight:600}
 .muted{color:var(--muted)}
+.poster{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--graphite);color:var(--on-graphite);text-decoration:none}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster img+.play,.poster img~.poster-label{position:relative}
+.poster .play{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;font-size:22px;padding-left:4px;transition:transform .15s ease}
+.poster .poster-label{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.poster img~.poster-label{background:rgba(0,0,0,.6);padding:4px 10px;border-radius:4px}
+.poster:hover .play{transform:scale(1.08)}
 .facts-mini .sub{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .band-writing{margin-top:40px}
 .photo-wrap{max-width:760px;display:flex;flex-direction:column;gap:16px;padding-top:28px}
@@ -299,7 +310,7 @@ footer.site-foot a:hover{color:#C4B2FF}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:minmax(0,1fr)}
   .link-grid{grid-template-columns:minmax(0,1fr)}
-  .about .ph,.headshot{max-width:320px}
+  .about .ph,.photo-stack{max-width:340px}
   .status .item{border-right:0;margin-right:0;padding-right:0;width:100%;border-bottom:1px solid var(--graphite-line)}
   .status .item:last-child{border-bottom:0}
 }
@@ -500,21 +511,21 @@ footer.site-foot a:hover{color:#C4B2FF}
           <a class="go" href="https://youtu.be/IE_wKaCsVV4" target="_blank" rel="noopener">Watch on YouTube ↗</a>
         </article>
         <article class="piece">
-          <div class="embed"><iframe src="https://player.vimeo.com/video/1050206616?h=3840257339&amp;dnt=1" title="Larger Than Life: Rita and l'Heure Espagnole" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a class="poster" href="https://vimeo.com/1050206616/3840257339" target="_blank" rel="noopener" aria-label="Watch Larger Than Life: Rita and l'Heure Espagnole on Vimeo"><img src="assets/thumb-larger-than-life.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="poster-label">Watch on Vimeo</span></a>
           <div class="awards"><span class="award">Gold Telly</span><span class="award">Heartland Emmy · Arts/Culture</span><span class="award">BEA Award of Excellence</span></div>
           <h3>Larger Than Life: Rita &amp; l'Heure Espagnole</h3>
           <p class="role">Sound Mixer, Sound Editor, Assistant Editor</p>
           <a class="go" href="https://vimeo.com/1050206616/3840257339" target="_blank" rel="noopener">Watch on Vimeo ↗</a>
         </article>
         <article class="piece">
-          <div class="embed"><iframe src="https://player.vimeo.com/video/1063641932?h=727fc04fe6&amp;dnt=1" title="Shining Bright" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a class="poster" href="https://vimeo.com/1063641932/727fc04fe6" target="_blank" rel="noopener" aria-label="Watch Shining Bright on Vimeo"><img src="assets/thumb-shining-bright.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="poster-label">Watch on Vimeo</span></a>
           <div class="awards"><span class="award">Gold Telly</span><span class="award">Heartland Emmy · Promotional</span></div>
           <h3>Shining Bright</h3>
           <p class="role">Camera Operator, AC, Grip</p>
           <a class="go" href="https://vimeo.com/1063641932/727fc04fe6" target="_blank" rel="noopener">Watch on Vimeo ↗</a>
         </article>
         <article class="piece">
-          <div class="embed"><iframe src="https://player.vimeo.com/video/1082730739?dnt=1" title="Three-minute oner, class project" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                    <a class="poster" href="https://vimeo.com/1082730739" target="_blank" rel="noopener" aria-label="Watch Three-minute oner, class project on Vimeo"><img src="assets/thumb-oner.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="poster-label">Watch on Vimeo</span></a>
           <div class="awards"><span class="award">Class project · Spring 2025</span></div>
           <h3>Oner: Advanced Single Camera Production</h3>
           <p class="role">A single unbroken three-minute take. AC on the lift, spotter, blocking</p>
@@ -651,7 +662,11 @@ footer.site-foot a:hover{color:#C4B2FF}
   <section class="section">
     <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
       <div class="about" style="padding-top:0">
-        <img class="headshot" src="assets/headshot.jpg" alt="Cale Childs, smiling, with curly red hair, a beard, and glasses">
+        <div class="photo-stack">
+          <img class="ps-main" src="assets/headshot.jpg" alt="Cale Childs, smiling, with curly red hair, a beard, and glasses">
+          <img class="ps-b" src="assets/about-casting.jpg" alt="Cale casting a match in an OU Esports jersey and headset" loading="lazy">
+          <img class="ps-c" src="assets/about-suit.jpg" alt="Cale in a dark suit and purple tie, outdoors" loading="lazy">
+        </div>
         <div class="about-text">
           <p>Hello! I'm Cale Childs, a game designer and content producer based in Chicago, pursuing an MFA in Game Design at DePaul University. I'm a metalhead, a frog lover, and a foodie. Thanks for visiting my site!</p>
           <p>I've been playing games since I was five, and I've been infatuated with them for as long as I can remember. Being whisked away into other worlds is something I look forward to every single day, and now I'm working to help build those worlds and pay forward the ones that shaped me as a kid. I moved out mid-semester to chase this, and I've supported myself ever since. Everything I have now, I've worked hard for, and I bring that same drive to every team I join.</p>
