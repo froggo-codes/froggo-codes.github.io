@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -223,6 +224,31 @@ p{margin:0}
 .facts dt{margin:0}
 .my-credits{list-style:none;margin:0;padding:20px 0 0;border-top:2px solid var(--fg);display:flex;flex-wrap:wrap;gap:10px 28px;font-size:18px;font-weight:600}
 .muted{color:var(--muted)}
+.proto-sec{margin-top:56px}
+.proto-head{margin-bottom:4px}
+.loop{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:step}
+.loop li{counter-increment:step;background:var(--g50);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}
+.loop li::before{content:counter(step);font-family:var(--mono);font-size:12px;color:var(--accent)}
+.loop li span{font-size:14px;color:var(--muted);line-height:1.45}
+.kit{margin-top:28px}
+.kit dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kit dl>div{background:var(--bg);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.kit dl>div.ult{grid-column:1/-1;background:var(--graphite);color:var(--on-graphite)}
+.kit dl>div.ult dt{color:#C4B2FF}
+.kit dt{margin:0}
+.kit dd{margin:0;font-size:15px;line-height:1.55}
+.kit dd b{display:block;font-size:17px;margin-bottom:2px}
+.more-detail{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.more-detail summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.more-detail ul{padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.proto-media{margin:0;display:flex;flex-direction:column;gap:8px}
+.proto-media video{width:100%;max-width:440px;border-radius:8px;background:#000;display:block}
+.bp{margin:32px 0 0;display:flex;flex-direction:column;gap:8px}
+.bp img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.bp a{display:block}
+.cols>.bp{margin-top:20px}
+.loop.small{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+@media (max-width:860px){.loop{grid-template-columns:minmax(0,1fr)}.kit dl{grid-template-columns:minmax(0,1fr)}}
 .poster{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--graphite);color:var(--on-graphite);text-decoration:none}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .poster img+.play,.poster img~.poster-label{position:relative}
@@ -464,6 +490,47 @@ footer.site-foot a:hover{color:#C4B2FF}
           </a>
         </li>
       </ul>
+      <div class="proto-sec" id="proto-sec">
+        <div class="sec-head proto-head"><h2>Prototypes &amp; concepts</h2><p class="label">Smaller design and engine work</p></div>
+        <ul class="rows" id="proto-rows">
+          <li class="row" data-roles="design writing programming">
+            <a href="#sanjay">
+              <div class="row-text">
+                <p class="label">2025 · Hero concept + UE5 prototype</p>
+                <h3>Sanjay <span class="arrow" aria-hidden="true">→</span></h3>
+                <p class="pitch">Architect of Undoing. A tank hero concept for a team shooter, built on Overwatch's world: a hard-light architect who reshapes the battlefield and gets more dangerous the more he's focused.</p>
+                <div class="tags"><span class="tag">Design</span><span class="tag">Writing</span><span class="tag">Programming</span><span class="tag plain">Unreal Engine 5</span></div>
+                <p class="meta">Full hero kit · Lore · Blueprint dash prototype</p>
+              </div>
+              <img class="thumb" src="assets/sanjay-dash-blueprint.png" alt="Unreal Engine Blueprint graph for Sanjay's dash ability" loading="lazy">
+            </a>
+          </li>
+          <li class="row" data-roles="programming design">
+            <a href="#bug-squash">
+              <div class="row-text">
+                <p class="label">2026 · In progress</p>
+                <h3>Bug Squash <span class="arrow" aria-hidden="true">→</span></h3>
+                <p class="pitch">A tower defense game where you hold off an onslaught of ants. So far: an enemy spawner that places bugs at random points on a circle around the player, and a cannon that fires on input.</p>
+                <div class="tags"><span class="tag">Programming</span><span class="tag">Design</span><span class="tag plain">Unreal Engine 5</span></div>
+                <p class="meta">Solo project · Blueprints · Materials</p>
+              </div>
+              <img class="thumb" src="assets/bug-circle-spawn.png" alt="Blueprint graph that spawns bugs at a random point on a circle around the player tower" loading="lazy">
+            </a>
+          </li>
+          <li class="row" data-roles="programming">
+            <a href="#enemy-ai">
+              <div class="row-text">
+                <p class="label">2025 · Systems prototype</p>
+                <h3>Enemy AI <span class="arrow" aria-hidden="true">→</span></h3>
+                <p class="pitch">Follow and attack: an enemy that spots the player with a vision cone, chases them down, and attacks with knockback once it's in range.</p>
+                <div class="tags"><span class="tag">Programming</span><span class="tag plain">Unreal Engine 5</span></div>
+                <p class="meta">Solo project · Blueprints · AI</p>
+              </div>
+              <img class="thumb" src="assets/ai-graph-2.png" alt="Blueprint graph for the enemy's attack range check and knockback" loading="lazy">
+            </a>
+          </li>
+        </ul>
+      </div>
       <p class="empty-note" id="empty" hidden>No projects with that role yet.</p>
       <div class="skillbar" aria-label="Tools">
         <span class="skill">Unity</span><span class="skill">C# (learning)</span><span class="skill">Unreal Engine Blueprints</span><span class="skill">GitHub</span><span class="skill">Blender</span><span class="skill">Analog game design</span><span class="skill">Rules writing</span>
@@ -701,6 +768,232 @@ footer.site-foot a:hover{color:#C4B2FF}
     </div>
   </section>
 </div>
+
+<!-- ============ SANJAY ============ -->
+<article id="view-sanjay" hidden>
+  <div class="proj-top"><div class="wrap"><a class="back" href="#games">← All games</a></div></div>
+  <div class="wrap">
+    <header class="proj-head">
+      <div class="tags"><span class="tag">Design</span><span class="tag">Writing</span><span class="tag">Programming</span><span class="tag plain">2025 · Fan hero concept · Unreal Engine 5</span></div>
+      <h1 class="proj-title">Sanjay</h1>
+      <p class="proj-pitch">Architect of Undoing. A hard-light architect who reshapes the battlefield, becoming more dangerous the more he is challenged.</p>
+    </header>
+    <dl class="facts">
+      <div><dt class="label">Role</dt><dd>Concept, systems design, writing, prototype</dd></div>
+      <div><dt class="label">Hero type</dt><dd>Tank · Space control · Reactive juggernaut</dd></div>
+      <div><dt class="label">Difficulty</dt><dd>4 / 5</dd></div>
+      <div><dt class="label">Built on</dt><dd>Overwatch's world and hero format (fan concept)</dd></div>
+      <div><dt class="label">Prototype</dt><dd>Unreal Engine 5, Blueprints</dd></div>
+    </dl>
+  </div>
+
+  <section class="section">
+    <div class="wrap block">
+      <p class="label">Design</p>
+      <h2>Three pillars</h2>
+      <div class="three">
+        <div class="block"><h3>Juggernaut pressure scaling</h3><p>He gets stronger the more he's focused and damaged, instead of collapsing under pressure.</p></div>
+        <div class="block"><h3>Constructive space control</h3><p>Hard-light constructs reshape terrain to control engagements and team fights.</p></div>
+        <div class="block"><h3>Expressive displacement</h3><p>Knockback plus geometry turns into windows for picks and pushes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap block">
+      <p class="label">Systems</p>
+      <h2>How the kit fits together</h2>
+      <ol class="loop" aria-label="Sanjay's core combo loop">
+        <li><b>Reality Shaper</b><span>Place a hard-light ramp or wall to shape the space.</span></li>
+        <li><b>Impactor Lattice</b><span>A cone blast knocks enemies back, into the construct.</span></li>
+        <li><b>Impacted</b><span>Collision slows them and deals bonus impact damage.</span></li>
+        <li><b>Resonance Surge</b><span>Damage he takes charges his core into a power spike.</span></li>
+        <li><b>Team collapse</b><span>The slowed, displaced target opens an engage window for allies.</span></li>
+      </ol>
+      <div class="kit">
+        <dl>
+          <div><dt class="label">Passive</dt><dd><b>Ferrolight Resonance</b>Sustained damage charges his core. At full charge: +30% damage resistance and +15% speed for 4s, but his chest core is exposed as a critical weak point.</dd></div>
+          <div><dt class="label">Passive</dt><dd><b>Impacted</b>Enemies knocked into his constructs are slowed 30% for 0.35s and take +10 impact damage.</dd></div>
+          <div><dt class="label">Primary · M1</dt><dd><b>Ferroblade</b>45-damage swipe on tap. Hold 0.9s for a 75-damage, 85° cleave with slight knockback.</dd></div>
+          <div><dt class="label">Secondary · M2</dt><dd><b>Impactor Lattice</b>A 10 to 12m concussive cone: 60 damage up close, falling off to 20, with knockback strong enough to stop a movement ability. 6s cooldown.</dd></div>
+          <div><dt class="label">Ability 1 · E</dt><dd><b>Reality Shaper</b>A destructible hard-light ramp (350 HP, 6s) that rotates in 90° steps for different uses. 12s cooldown.</dd></div>
+          <div><dt class="label">Ability 2 · Shift</dt><dd><b>Anchoring Step</b>A 7.5m dash that leaves a 5m Stabilization Zone: enemies slowed 20% and take 20 damage per second; allies resist slows. 8s cooldown.</dd></div>
+          <div class="ult"><dt class="label">Ultimate</dt><dd><b>Dominion Construct</b>After a 1.5s cast that briefly reveals his vulnerable human form, his armor goes unstable for 8s: Ferroblade sends out shockwave pulses, Reality Shaper becomes an instant 160° barricade, Impacted stuns, and his surge resistance rises to 50% with the core armored.</dd></div>
+        </dl>
+      </div>
+      <details class="more-detail">
+        <summary>Perks, strengths, and counterplay</summary>
+        <div class="cols">
+          <div class="block">
+            <h3>Perks</h3>
+            <ul>
+              <li><b>Resonant Aura</b> (minor): allies within 10m get 10% damage resistance during his surge.</li>
+              <li><b>Spatial Recall</b> (minor): untouched constructs dissolve 2s sooner and refund half the cooldown.</li>
+              <li><b>Juggernaut's Might</b> (major): more resistance and damage during his ultimate, but the core stays exposed.</li>
+              <li><b>Anchored Momentum</b> (major): a bigger, longer Stabilization Zone that speeds allies, for a longer cooldown.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Playing with and against him</h3>
+            <ul>
+              <li>Pairs with heroes who follow space creation, like Reinhardt, Reaper, Mei, Kiriko, and Brigitte.</li>
+              <li>Opens fights with Anchoring Step, then Reality Shaper, then Impactor Lattice for a pick.</li>
+              <li>Counter him by focusing his core during a surge, breaking constructs early, and avoiding tight spaces during his ultimate.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap cols">
+      <div class="block">
+        <p class="label">Writing</p>
+        <h2>The Architect of Undoing</h2>
+        <p class="quote">&ldquo;If reality can be shaped, why cling to a broken one?&rdquo;</p>
+        <p>Sanjay Kapoor trained at the Vishkar Academy beside Symmetra and his friend Arjun Singh, each with a different belief about what hard-light was for. When Arjun protested Vishkar's &ldquo;urban improvement&rdquo; projects, he was reassigned and died in a &ldquo;structural failure&rdquo; on a project Sanjay had approved.</p>
+        <p>That guilt breaks him. He defects to Talon, invents a volatile new material called Ferrolight, and sets out to tear down the systems that killed his friend. He doesn't think of himself as a villain. He thinks of himself as a correction.</p>
+      </div>
+      <div class="block">
+        <p class="label">Visual identity</p>
+        <h2>Ferrolight</h2>
+        <ul>
+          <li>Hard-light fused with a rigidifying agent: jewel-tone garnet armor plates.</li>
+          <li>A mid-bulk silhouette that swells during his ultimate.</li>
+          <li>A glowing chest node that signals his power spike and his weak point.</li>
+          <li>A refracting greatblade made of angular hard-light facets.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap block">
+      <p class="label">Programming</p>
+      <h2>Prototyping Anchoring Step in Unreal Engine 5</h2>
+      <div class="cols">
+        <div class="block">
+          <p>I built the first version of his dash in Blueprints. Shift fires an Enhanced Input action that launches the character along their forward vector (1200 units) with a small upward lift (200 units).</p>
+          <p>A Do Once node, reset after a one-second delay, stops the dash from being spammed. It isn't tied to the real 8-second cooldown yet, and the Stabilization Zone isn't built.</p>
+          <p>The animation is a placeholder from assets I already had rigged. I picture the final version as a boosted shoulder charge.</p>
+        </div>
+        <figure class="proto-media">
+          <video src="assets/sanjay-dash.mp4" poster="assets/sanjay-dash-poster.jpg" autoplay muted loop playsinline controls aria-label="The dash prototype in a gray test level"></video>
+          <figcaption class="label">Dash prototype in a test level</figcaption>
+        </figure>
+      </div>
+      <figure class="bp">
+        <img src="assets/sanjay-dash-blueprint.png" alt="Blueprint graph: IA_Dash input into a Do Once node, then Launch Character using the forward vector times 1200 plus 200 on Z, then a 1-second Delay that resets the Do Once" loading="lazy">
+        <figcaption class="label">BP_ThirdPersonCharacter · Event graph</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Next project"><div class="wrap"><a class="back" href="#games">← All games</a><a class="big" href="#bug-squash">Next: Bug Squash <span>→</span></a></div></nav>
+</article>
+
+<!-- ============ BUG SQUASH ============ -->
+<article id="view-bug-squash" hidden>
+  <div class="proj-top"><div class="wrap"><a class="back" href="#games">← All games</a></div></div>
+  <div class="wrap">
+    <header class="proj-head">
+      <div class="tags"><span class="tag">Programming</span><span class="tag">Design</span><span class="tag plain">2026 · Unreal Engine 5 · In progress</span></div>
+      <h1 class="proj-title">Bug Squash</h1>
+      <p class="proj-pitch">A tower defense game where you defend yourself from an onslaught of ants coming to destroy you.</p>
+    </header>
+    <dl class="facts">
+      <div><dt class="label">Role</dt><dd>Solo: design and Blueprints</dd></div>
+      <div><dt class="label">Engine</dt><dd>Unreal Engine 5</dd></div>
+      <div><dt class="label">Status</dt><dd>In progress</dd></div>
+      <div><dt class="label">Systems</dt><dd>Enemy spawning, projectiles, materials</dd></div>
+      <div><dt class="label">Learning from</dt><dd>Jim Dublace's UE5 course, applied to my own game</dd></div>
+    </dl>
+  </div>
+  <section class="section">
+    <div class="wrap block">
+      <p class="label">Programming</p>
+      <h2>Spawning bugs from every direction</h2>
+      <div class="cols">
+        <div class="block">
+          <p>Enemies need to come at the tower from anywhere, not from one spawn point. The game mode picks a random angle between 0 and 360 degrees, takes its cosine and sine to get a point on a circle, and multiplies that by a set distance from the tower. Those become the X and Y of the spawn location.</p>
+          <p>I split SpawnActor's Spawn Transform pin into its parts, since rotation and scale stay constant and only the location changes.</p>
+        </div>
+        <ol class="loop small" aria-label="Spawn steps">
+          <li><b>Random angle</b><span>0 to 360 degrees</span></li>
+          <li><b>Cos and sin</b><span>A point on the unit circle</span></li>
+          <li><b>Times spawn distance</b><span>Pushed out to the ring</span></li>
+          <li><b>SpawnActor</b><span>Bug placed, facing the tower</span></li>
+        </ol>
+      </div>
+      <figure class="bp"><a href="assets/bug-circle-spawn.png" target="_blank" rel="noopener"><img src="assets/bug-circle-spawn.png" alt="Blueprint graph in BP_GameMode: Random Float in Range, then cos and sin multiplied by Bug Spawn Distance, into Make Vector and Spawn Actor BP_Bug" loading="lazy"></a><figcaption class="label">BP_GameMode · SpawnBug · Click to enlarge</figcaption></figure>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap block">
+      <p class="label">Programming</p>
+      <h2>Arrow components as spawn points</h2>
+      <p style="max-width:62ch">The player tower has an Arrow component that marks where cannonballs leave the barrel. On input, the game reads the arrow's world transform and spawns a cannonball there. Each bug has its own arrow too, so it spawns already aimed at the tower.</p>
+      <div class="cols">
+        <figure class="bp"><a href="assets/bug-tower.jpg" target="_blank" rel="noopener"><img src="assets/bug-tower.jpg" alt="The player tower in the viewport, with a red Arrow component marking where cannonballs spawn" loading="lazy"></a><figcaption class="label">PlayerTower · Cannon spawn arrow · Click to enlarge</figcaption></figure>
+        <figure class="bp"><a href="assets/bug-model.jpg" target="_blank" rel="noopener"><img src="assets/bug-model.jpg" alt="The basic bug model: two red spheres with an Arrow component pointing forward" loading="lazy"></a><figcaption class="label">BP_Bug · Facing arrow · Click to enlarge</figcaption></figure>
+      </div>
+      <div class="cols">
+        <figure class="bp"><a href="assets/bug-cannon-spawn.png" target="_blank" rel="noopener"><img src="assets/bug-cannon-spawn.png" alt="Blueprint: the FireCannon input reads the Arrow component's world transform and spawns BP_Cannonball there" loading="lazy"></a><figcaption class="label">FireCannon input · SpawnActor · Click to enlarge</figcaption></figure>
+        <figure class="bp"><a href="assets/bug-material.png" target="_blank" rel="noopener"><img src="assets/bug-material.png" alt="Material graph for the bug body: a red base color with metallic and roughness values" loading="lazy"></a><figcaption class="label">M_Bug · My first material graph · Click to enlarge</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap block">
+      <p class="label">What I learned</p>
+      <ul style="max-width:62ch;padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:0">
+        <li>How SpawnActor works, and what belongs in the GameMode class versus an Actor class.</li>
+        <li>Splitting a Transform pin so only the parts that change get wired.</li>
+        <li>Using Arrow components to carry spawn position and direction.</li>
+        <li>The basics of the material graph, to build on for later visuals.</li>
+      </ul>
+    </div>
+  </section>
+  <nav class="next" aria-label="Next project"><div class="wrap"><a class="back" href="#games">← All games</a><a class="big" href="#enemy-ai">Next: Enemy AI <span>→</span></a></div></nav>
+</article>
+
+<!-- ============ ENEMY AI ============ -->
+<article id="view-enemy-ai" hidden>
+  <div class="proj-top"><div class="wrap"><a class="back" href="#games">← All games</a></div></div>
+  <div class="wrap">
+    <header class="proj-head">
+      <div class="tags"><span class="tag">Programming</span><span class="tag plain">2025 · Unreal Engine 5 · Systems prototype</span></div>
+      <h1 class="proj-title">Enemy AI</h1>
+      <p class="proj-pitch">An enemy that spots the player with a vision cone, follows them, and attacks with knockback once they're in range.</p>
+    </header>
+    <dl class="facts">
+      <div><dt class="label">Role</dt><dd>Solo: Blueprints</dd></div>
+      <div><dt class="label">Engine</dt><dd>Unreal Engine 5</dd></div>
+      <div><dt class="label">Detection</dt><dd>Vision cone</dd></div>
+      <div><dt class="label">Attack</dt><dd>Sphere trace, animation montage</dd></div>
+      <div><dt class="label">On hit</dt><dd>Knockback launch</dd></div>
+    </dl>
+  </div>
+  <section class="section">
+    <div class="wrap block">
+      <p class="label">Programming</p>
+      <h2>See, chase, swing</h2>
+      <ol class="loop" aria-label="Enemy AI steps">
+        <li><b>Detect</b><span>The enemy's vision cone spots the player.</span></li>
+        <li><b>Chase</b><span>The player becomes the target the AI moves toward.</span></li>
+        <li><b>Range check</b><span>A sphere trace checks whether the player is close enough.</span></li>
+        <li><b>Attack</b><span>If canAttack is true, the attack montage plays.</span></li>
+        <li><b>Knockback</b><span>A hit launches the player back and up.</span></li>
+      </ol>
+      <p style="max-width:62ch;margin-top:24px">A boolean, canAttack, gates the attack so the montage can't stack while it's already playing. The knockback combines a frontal force along the enemy's forward vector with an upward force, fed into Launch Character on the player.</p>
+      <p style="max-width:62ch">This one took a while. Getting the vision detection to fire reliably, and the attack animation to play at the right time, took a lot of trial and error before it worked.</p>
+      <figure class="bp"><a href="assets/ai-graph-1.png" target="_blank" rel="noopener"><img src="assets/ai-graph-1.png" alt="Blueprint, part 1: the custom event, vision setup, move-to-player, the canAttack variable, and the attack montage" loading="lazy"></a><figcaption class="label">Part 1 · Detection, chase, and attack montage · Click to enlarge</figcaption></figure>
+      <figure class="bp"><a href="assets/ai-graph-2.png" target="_blank" rel="noopener"><img src="assets/ai-graph-2.png" alt="Blueprint, part 2: a sphere trace for attack range, a canAttack branch, a cast to the player, and Launch Character with frontal and upward knockback" loading="lazy"></a><figcaption class="label">Part 2 · Range check and knockback · Click to enlarge</figcaption></figure>
+    </div>
+  </section>
+  <nav class="next" aria-label="Next project"><div class="wrap"><a class="back" href="#games">← All games</a><a class="big" href="#sanjay">Next: Sanjay <span>→</span></a></div></nav>
+</article>
 
 <!-- ============ IMPASTO ============ -->
 <article id="view-impasto" hidden>
@@ -1068,9 +1361,9 @@ public void Shuffle()
 </script>
 <script>
 (function(){
-  var views = { "home":"view-home", "games":"view-games", "media":"view-media", "about":"view-about", "impasto":"view-impasto", "the-last-table":"view-the-last-table" };
-  var navOf = { "home":"home", "games":"games", "media":"media", "about":"about", "impasto":"games", "the-last-table":"games" };
-  var titles = { "home":"Cale Childs Portfolio", "games":"Games · Cale Childs", "media":"Media · Cale Childs", "about":"About · Cale Childs", "impasto":"Impasto · Cale Childs", "the-last-table":"The Last Table · Cale Childs" };
+  var views = { "home":"view-home", "games":"view-games", "media":"view-media", "about":"view-about", "impasto":"view-impasto", "the-last-table":"view-the-last-table", "sanjay":"view-sanjay", "bug-squash":"view-bug-squash", "enemy-ai":"view-enemy-ai" };
+  var navOf = { "home":"home", "games":"games", "media":"media", "about":"about", "impasto":"games", "the-last-table":"games", "sanjay":"games", "bug-squash":"games", "enemy-ai":"games" };
+  var titles = { "home":"Cale Childs Portfolio", "games":"Games · Cale Childs", "media":"Media · Cale Childs", "about":"About · Cale Childs", "impasto":"Impasto · Cale Childs", "the-last-table":"The Last Table · Cale Childs", "sanjay":"Sanjay · Cale Childs", "bug-squash":"Bug Squash · Cale Childs", "enemy-ai":"Enemy AI · Cale Childs" };
   function route(){
     var h = location.hash.replace("#","");
     var key = views[h] ? h : "home";
@@ -1086,7 +1379,8 @@ public void Shuffle()
   route();
 
   var chips = document.querySelectorAll(".chip");
-  var rows = document.querySelectorAll("#game-rows .row");
+  var rows = document.querySelectorAll("#game-rows .row, #proto-rows .row");
+  var protoSec = document.getElementById("proto-sec");
   var empty = document.getElementById("empty");
   chips.forEach(function(chip){
     chip.addEventListener("click", function(){
@@ -1098,6 +1392,7 @@ public void Shuffle()
         r.hidden = !ok; if (ok) shown++;
       });
       empty.hidden = shown !== 0;
+      if (protoSec) protoSec.hidden = !Array.prototype.some.call(document.querySelectorAll("#proto-rows .row"), function(r){ return !r.hidden; });
     });
   });
 
@@ -1112,3 +1407,5 @@ public void Shuffle()
 </script>
 </body>
 </html>
+
+</body></html>
